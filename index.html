@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Рибальський магазин</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">🌊 РибалкаПро</div>
+            <nav>
+                <ul class="menu">
+                    <li><a href="#" class="active" onclick="showPage('home')">Головна</a></li>
+                    <li><a href="#" onclick="showPage('catalog')">Каталог</a></li>
+                    <li><a href="#" onclick="showPage('about')">Про нас</a></li>
+                </ul>
+            </nav>
+            <button class="cart-button" onclick="openCart()">
+                🛒 <span class="cart-count" id="cartCount"></span>
+            </button>
+        </div>
+    </header>
+
+    <div id="home" class="page active">
+        <div class="hero">
+            <div class="hero-content">
+                <h1>Все для успішної рибалки</h1>
+                <p>Найкращий вибір снаряддя та аксесуарів для професіоналів та любителів. Гарантія якості та доступні ціни.</p>
+                <a href="#" class="button" onclick="showPage('catalog')">Переглянути каталог</a>
+            </div>
+        </div>
+
+        <div class="categories-section">
+            <div class="container">
+                <h2 class="section-title">Категорії товарів</h2>
+                <p class="section-subtitle">Оберіть категорію та знайдіть потрібне снаряддя</p>
+                <div class="grid">
+                    <div class="card">
+                        <img src="https://images.unsplash.com/photo-1761171865044-f6f959fd07ea?w=400" class="card-image" alt="Вудки">
+                        <div class="card-content">
+                            <h3>Вудки</h3>
+                            <p>Професійні вудки для будь-якого виду рибалки</p>
+                            <button class="button-outline" onclick="showPage('catalog')">Переглянути</button>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <img src="https://images.unsplash.com/photo-1762110751033-882a1ecc63ea?w=400" class="card-image" alt="Приманки">
+                        <div class="card-content">
+                            <h3>Приманки</h3>
+                            <p>Широкий асортимент приманок для різних видів риб</p>
+                            <button class="button-outline" onclick="showPage('catalog')">Переглянути</button>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <img src="https://images.unsplash.com/photo-1679204224226-1167032436f3?w=400" class="card-image" alt="Аксесуари">
+                        <div class="card-content">
+                            <h3>Аксесуари</h3>
+                            <p>Все необхідне для комфортної рибалки</p>
+                            <button class="button-outline" onclick="showPage('catalog')">Переглянути</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="features-section">
+            <div class="features-grid">
+                <div class="feature-item">
+                    <div class="feature-icon">📦</div>
+                    <h3 class="feature-title">Швидка доставка</h3>
+                    <p class="feature-description">Доставляємо замовлення по всій Україні протягом 1-3 днів</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">🐟</div>
+                    <h3 class="feature-title">Якість гарантована</h3>
+                    <p class="feature-description">Всі товари від перевірених виробників з офіційною гарантією</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">⚓</div>
+                    <h3 class="feature-title">Професійна консультація</h3>
+                    <p class="feature-description">Наші експерти допоможуть обрати оптимальне снаряддя</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="catalog" class="page">
+        <div class="container">
+            <h1 style="margin-bottom: 20px; color: #ffffff;">Каталог товарів</h1>
+            <p style="margin-bottom: 30px; color: #9ca3af; font-size: 14px;">Знайдіть найкраще снаряддя для успішної рибалки</p>
+            
+            <div class="filter">
+                <label>Категорія:</label>
+                <select id="categoryFilter" onchange="filterProducts()">
+                    <option value="all">Всі категорії</option>
+                    <option value="Вудки">Вудки</option>
+                    <option value="Приманки">Приманки</option>
+                    <option value="Аксесуари">Аксесуари</option>
+                    <option value="Котушки">Котушки</option>
+                </select>
+            </div>
+
+            <div class="grid" id="productList"></div>
+        </div>
+    </div>
+
+    <div id="about" class="page about-page">
+        <div class="about-header">
+            <h1>Про нас</h1>
+            <p>Ваш надійний партнер у світі рибалки з 2010 року</p>
+        </div>
+
+        <div class="about-image-section">
+            <img src="https://images.unsplash.com/photo-1686771416282-3888ddaf249b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxqb2IlMjBpbnRlcnZpZXclMjBwZW9wbGV8ZW58MXx8fHwxNzY1NzE0OTcyfDA&ixlib=rb-4.1.0&q=80&w=1080" alt="Про нас">
+        </div>
+
+        <div class="about-content">
+            <div class="about-text-container">
+                <h2 class="about-section-title">Наша історія</h2>
+                
+                <p class="about-text">
+                    Наша компанія почала свою діяльність у 2010 році з невеликого магазину рибальського спорядження в Києві. 
+                    З самого початку ми зрозуміли, що успіх полягає не лише в продажу товарів, а й у наданні професійної 
+                    консультації та підтримки наших клієнтів.
+                </p>
+                
+                <p class="about-text">
+                    За 15 років роботи ми виросли від маленького сімейного бізнесу до провідного постачальника рибальського 
+                    спорядження в Україні. Наш асортимент розширився від базових вудок і котушок до найсучаснішого 
+                    обладнання для професійних рибалок.
+                </p>
+                
+                <p class="about-text">
+                    Сьогодні ми пишаємося тим, що обслуговуємо понад 10,000 задоволених клієнтів і пропонуємо більше 500 
+                    найменувань товарів від найкращих світових виробників. Наша команда складається з досвідчених рибалок, які 
+                    завжди готові поділитися своїм досвідом і допомогти знайти ідеальне снаряддя.
+                </p>
+                
+                <p class="about-text-small">(згенеровано чатом GPT)</p>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="9" cy="7" r="4"></circle>
+                            <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                        </svg>
+                    </div>
+                    <div class="stat-number">10,000+</div>
+                    <div class="stat-label">Задоволених клієнтів</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+                            <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"></path>
+                        </svg>
+                    </div>
+                    <div class="stat-number">15 років</div>
+                    <div class="stat-label">На ринку</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+                            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                            <circle cx="12" cy="10" r="3"></circle>
+                        </svg>
+                    </div>
+                    <div class="stat-number">500+</div>
+                    <div class="stat-label">Товарів в асортименті</div>
+                </div>
+            </div>
+
+            <div class="contact-section">
+                <h3 class="contact-title">Контактна інформація</h3>
+                <div class="contact-item">
+                    <span>м. Київ, вул. Рибальська, 123</span>
+                </div>
+                <div class="contact-item">
+                    <span>+380 (хх) ххх хх хх</span>
+                </div>
+                <div class="contact-item">
+                    <span>xxx@gmail.com</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="cartModal" class="modal">
+        <div class="modal-content">
+            <button class="close-button" onclick="closeCart()">&times;</button>
+            <h2>Кошик</h2>
+            <div id="cartItems"></div>
+        </div>
+    </div>
+
+    <div id="quickViewModal" class="modal">
+        <div class="modal-content quick-view-modal">
+            <button class="close-button" onclick="closeQuickView()">&times;</button>
+            <h2>Швидкий перегляд</h2>
+            <div id="quickViewContent"></div>
+        </div>
+    </div>
+
+    <div id="toast" class="toast"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
